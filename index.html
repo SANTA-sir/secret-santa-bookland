@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -6,31 +7,33 @@
   <title>Le Secret Santa de BOOKLAND</title>
 
   <style>
+    * { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: Georgia, serif;
       background: #090b10;
       color: #f4eee5;
       text-align: center;
-      padding: 35px 20px;
+      padding: 25px 15px;
     }
 
     .container {
       max-width: 650px;
-      margin: 60px auto;
-      padding: 35px 20px;
+      margin: 45px auto;
+      padding: 35px 22px;
       border: 1px solid #9b8055;
       background: #11151d;
     }
 
     .small {
       color: #c5a879;
-      letter-spacing: 4px;
+      letter-spacing: 3px;
       font-size: 12px;
     }
 
     h1 {
-      font-size: 38px;
+      font-size: 34px;
       color: #e3c99b;
       margin: 25px 0;
     }
@@ -41,17 +44,74 @@
     }
 
     .warning {
-      margin-top: 35px;
+      margin: 30px 0;
       padding: 15px;
       border-top: 1px solid #9b8055;
       border-bottom: 1px solid #9b8055;
       color: #e3c99b;
+    }
+
+    .access {
+      margin-top: 35px;
+      padding: 22px 12px;
+      border: 1px solid #66563d;
+    }
+
+    input {
+      width: 100%;
+      max-width: 300px;
+      padding: 14px;
+      margin: 15px 0;
+      background: #090b10;
+      color: white;
+      border: 1px solid #9b8055;
+      text-align: center;
+      font-size: 17px;
+      letter-spacing: 3px;
+    }
+
+    button {
+      display: block;
+      margin: 10px auto;
+      padding: 13px 25px;
+      background: #c5a879;
+      color: #090b10;
+      border: none;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #result {
+      display: none;
+      margin-top: 25px;
+      padding: 20px 12px;
+      border: 1px solid #9b8055;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+
+    #result h2 {
+      color: #e3c99b;
+      text-align: center;
+    }
+
+    #message {
+      color: #e3c99b;
+      min-height: 24px;
+    }
+
+    .riddle {
+      white-space: pre-wrap;
+      line-height: 1.9;
+      color: #f4eee5;
     }
   </style>
 </head>
 
 <body>
   <div class="container">
+
     <div class="small">BOOKLAND PRÉSENTE</div>
 
     <h1>LE SECRET SANTA</h1>
@@ -62,7 +122,7 @@
     </p>
 
     <p>
-      huits équipes entreront dans cette aventure.
+      Huit équipes entreront dans cette aventure.
       Mais toutes ne découvriront peut-être pas
       ce qui se cache derrière le dernier indice.
     </p>
@@ -74,7 +134,99 @@
 
     <p>Observez. Réfléchissez. Ne faites confiance à personne.</p>
 
-    <div class="small">UN SECRET. PLUSIEURS VÉRITÉS.</div>
+    <div class="access">
+      <div class="small">ACCÈS DES ENQUÊTEURS</div>
+      <h2>Votre code d'accès</h2>
+
+      <p>
+        Seul le représentant de votre équipe doit
+        entrer le code qui lui a été communiqué.
+      </p>
+
+      <form id="accessForm">
+        <input
+          id="code"
+          type="text"
+          placeholder="VOTRE CODE"
+          maxlength="4"
+          autocomplete="off"
+          required
+        >
+
+        <button type="submit" id="submitButton">
+          DÉCOUVRIR L'ÉNIGME
+        </button>
+      </form>
+
+      <p id="message" aria-live="polite"></p>
+
+      <div id="result">
+        <h2 id="groupName"></h2>
+        <div class="small">ÉNIGME — JOUR 1</div>
+        <p class="riddle" id="riddleText"></p>
+      </div>
+    </div>
+
+    <div class="small" style="margin-top:30px;">
+      UN SECRET. PLUSIEURS VÉRITÉS.
+    </div>
+
   </div>
+
+  <script>
+    const WORKER_URL =
+      "https://bookland-secret-santa.j2sd5wvg2c.workers.dev/";
+
+    const form = document.getElementById("accessForm");
+    const codeInput = document.getElementById("code");
+    const message = document.getElementById("message");
+    const result = document.getElementById("result");
+    const button = document.getElementById("submitButton");
+
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const code = codeInput.value.trim().toUpperCase();
+
+      message.textContent = "Vérification du code...";
+      result.style.display = "none";
+      button.disabled = true;
+
+      try {
+        const response = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            code: code,
+            day: 1
+          })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(data.error || "Accès refusé.");
+        }
+
+        document.getElementById("groupName").textContent =
+          data.group;
+
+        document.getElementById("riddleText").textContent =
+          data.riddle;
+
+        result.style.display = "block";
+        message.textContent = "Accès autorisé. Bonne enquête.";
+
+      } catch (error) {
+        message.textContent =
+          error.message || "Une erreur est survenue. Réessayez.";
+
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
 </body>
 </html>
