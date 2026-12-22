@@ -3,649 +3,495 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#17382f">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10251d">
 <title>Le Secret Santa de Bookland</title>
-
 <style>
 :root {
-  --green: #17382f;
-  --green-light: #285548;
-  --wine: #762f3d;
-  --cream: #fff8e9;
-  --gold: #d8bd80;
-  --muted: #c9c1ae;
+  --green:#10251d;
+  --green2:#1b382c;
+  --red:#762e39;
+  --gold:#d8b978;
+  --cream:#f7f0df;
+  --muted:#b9b4a5;
 }
-
-* {
-  box-sizing: border-box;
-}
-
+* {box-sizing:border-box}
 body {
-  margin: 0;
-  min-height: 100vh;
-  color: var(--cream);
-  font-family: Georgia, "Times New Roman", serif;
-  background:
-    radial-gradient(ellipse at top, #315d4b 0%, transparent 55%),
-    linear-gradient(145deg, #102a25, #182e29 55%, #301e28);
-  overflow-x: hidden;
+  margin:0;
+  background:radial-gradient(circle at top,#294638,var(--green) 55%);
+  color:var(--cream);
+  font-family:Georgia,serif;
+  min-height:100vh;
 }
-
-body::before {
-  content: "✦  ❄  ✧  ❄  ✦  ❄  ✧";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: .09;
-  font-size: 30px;
-  letter-spacing: 22px;
-  line-height: 85px;
-  overflow: hidden;
-  word-break: break-all;
+header {text-align:center;padding:38px 18px 22px}
+header .star {color:var(--gold);font-size:27px}
+h1 {font-size:clamp(27px,6vw,43px);margin:12px 0;color:var(--gold)}
+.subtitle {color:var(--muted);font-style:italic}
+main {width:min(720px,92%);margin:0 auto 50px}
+.panel {
+  background:rgba(12,28,21,.88);
+  border:1px solid rgba(216,185,120,.35);
+  border-radius:18px;padding:22px;margin:18px 0;
+  box-shadow:0 12px 35px #0003;
 }
-
-.container {
-  width: min(920px, 92%);
-  margin: auto;
-  padding: 35px 0 45px;
-  position: relative;
+h2 {color:var(--gold);font-size:22px}
+input,textarea,button {
+  font:inherit;border-radius:9px;width:100%;
+  padding:13px;margin:7px 0;
 }
-
-header {
-  text-align: center;
-  padding: 24px 10px 30px;
+input,textarea {
+  background:#f7f0df;color:#17251d;
+  border:1px solid var(--gold);
 }
-
-.eyebrow {
-  color: var(--gold);
-  letter-spacing: 4px;
-  font-size: 11px;
-  text-transform: uppercase;
-}
-
-h1 {
-  font-size: clamp(30px, 7vw, 54px);
-  line-height: 1.08;
-  margin: 18px 0 12px;
-  font-weight: normal;
-}
-
-h1 span {
-  display: block;
-  color: var(--gold);
-  font-style: italic;
-}
-
-.subtitle {
-  color: #e2d9c8;
-  font-size: 15px;
-  line-height: 1.7;
-}
-
-.ornament {
-  color: var(--gold);
-  font-size: 22px;
-  letter-spacing: 12px;
-  margin: 20px 0;
-}
-
-.intro {
-  background: rgba(255,248,233,.07);
-  border: 1px solid rgba(216,189,128,.35);
-  border-radius: 18px;
-  padding: 22px;
-  text-align: center;
-  margin-bottom: 25px;
-}
-
-.intro p {
-  margin: 8px 0;
-  line-height: 1.7;
-  color: #e8dfce;
-  font-size: 14px;
-}
-
-.timer-box {
-  background: linear-gradient(135deg, #762f3d, #54232e);
-  border: 1px solid rgba(216,189,128,.55);
-  border-radius: 16px;
-  padding: 19px 15px;
-  text-align: center;
-  margin: 22px 0 30px;
-  box-shadow: 0 10px 30px rgba(0,0,0,.18);
-}
-
-.timer-label {
-  color: #f3dfbd;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-}
-
-#countdown {
-  color: white;
-  font-size: clamp(25px, 6vw, 37px);
-  margin-top: 10px;
-  letter-spacing: 3px;
-  font-variant-numeric: tabular-nums;
-}
-
-#timerDescription {
-  color: #ead8c4;
-  font-size: 12px;
-  margin-top: 8px;
-}
-
-.section-title {
-  text-align: center;
-  color: var(--gold);
-  font-size: 22px;
-  font-weight: normal;
-  margin: 35px 0 8px;
-}
-
-.section-description {
-  text-align: center;
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 22px;
-}
-
-.calendar {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 13px;
-}
-
-.day {
-  position: relative;
-  min-height: 132px;
-  border-radius: 15px;
-  padding: 18px 10px;
-  text-align: center;
-  border: 1px solid rgba(216,189,128,.3);
-  background: rgba(255,248,233,.07);
-  transition: transform .2s, background .2s;
-}
-
-.day-number {
-  color: var(--gold);
-  font-size: 12px;
-  letter-spacing: 2px;
-}
-
-.day-icon {
-  display: block;
-  font-size: 27px;
-  margin: 12px 0 7px;
-}
-
-.day-status {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.day.open {
-  background: linear-gradient(145deg, #285548, #17382f);
-  border: 1px solid var(--gold);
-  box-shadow: 0 0 20px rgba(216,189,128,.12);
-}
-
-.day.open .day-status {
-  color: #f2d99f;
-}
-
-.day.closed {
-  opacity: .55;
-  background: rgba(20,20,20,.25);
-}
-
-.day.locked {
-  opacity: .75;
-}
-
-.access-panel {
-  background: rgba(255,248,233,.07);
-  border: 1px solid rgba(216,189,128,.4);
-  border-radius: 18px;
-  padding: 24px 18px;
-  margin-top: 32px;
-}
-
-.access-panel h2 {
-  text-align: center;
-  font-weight: normal;
-  color: var(--gold);
-  font-size: 23px;
-  margin-top: 0;
-}
-
-.access-panel p {
-  text-align: center;
-  font-size: 13px;
-  line-height: 1.6;
-  color: #e2d9c8;
-}
-
-input {
-  display: block;
-  width: 100%;
-  padding: 16px;
-  margin: 18px 0 12px;
-  border-radius: 10px;
-  border: 1px solid var(--gold);
-  outline: none;
-  background: #fff8e9;
-  color: #17382f;
-  text-align: center;
-  font-size: 18px;
-  letter-spacing: 5px;
-  text-transform: uppercase;
-}
-
+textarea {min-height:115px;resize:vertical}
 button {
-  display: block;
-  width: 100%;
-  padding: 15px;
-  border: 0;
-  border-radius: 10px;
-  background: linear-gradient(120deg, #d8bd80, #b9985d);
-  color: #26382f;
-  font-family: Georgia, serif;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
+  cursor:pointer;border:1px solid var(--gold);
+  background:var(--red);color:white;font-weight:bold;
 }
-
-button:disabled {
-  opacity: .6;
-  cursor: wait;
+button.secondary {background:var(--green2)}
+button.danger {background:#76232b}
+button:disabled {opacity:.5;cursor:not-allowed}
+.status {
+  padding:10px;border-radius:8px;background:#ffffff10;
+  margin:10px 0;color:var(--muted);
 }
-
-.message {
-  text-align: center;
-  font-size: 13px;
-  line-height: 1.6;
-  margin-top: 15px;
-  white-space: pre-wrap;
+.good {color:#a9e6b8}
+.bad {color:#ffaaaa}
+.day-grid {
+  display:grid;grid-template-columns:repeat(5,1fr);gap:9px;
 }
-
-.result {
-  display: none;
-  margin-top: 22px;
-  padding: 20px;
-  border-radius: 13px;
-  background: rgba(10,25,20,.55);
-  border: 1px solid var(--gold);
+.day {
+  border:1px solid #8c7954;border-radius:10px;
+  padding:12px 5px;text-align:center;background:#ffffff08;
 }
-
-.result h3 {
-  color: var(--gold);
-  font-weight: normal;
-  text-align: center;
+.day strong {display:block;font-size:19px;color:var(--gold)}
+.day small {display:block;margin-top:5px;font-size:11px}
+.locked {opacity:.45}
+.open {border-color:#a8d6a9}
+.closed {opacity:.55}
+.hidden {display:none!important}
+.entry {
+  border:1px solid #ffffff25;border-radius:10px;
+  padding:14px;margin:12px 0;background:#ffffff08;
 }
-
-.riddle {
-  white-space: pre-wrap;
-  line-height: 1.8;
-  font-size: 15px;
-  color: #fff8e9;
-}
-
-footer {
-  text-align: center;
-  color: #c9c1ae;
-  font-size: 12px;
-  line-height: 1.8;
-  margin-top: 45px;
-}
-
-footer strong {
-  color: var(--gold);
-  font-weight: normal;
-}
-
-@media (min-width: 650px) {
-  .calendar {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-
-  .day {
-    min-height: 150px;
-  }
-}
-
-@media (max-width: 360px) {
-  .calendar {
-    gap: 9px;
-  }
-  .day {
-    min-height: 120px;
-    padding: 14px 5px;
-  }
-}
+.entry p {overflow-wrap:anywhere;line-height:1.5}
+.entry .actions {display:flex;gap:8px;flex-wrap:wrap}
+.entry .actions button {flex:1;min-width:110px}
+footer {text-align:center;color:var(--muted);padding:25px;font-size:13px}
+hr {border:0;border-top:1px solid #ffffff25;margin:20px 0}
+.small {font-size:12px;color:var(--muted)}
 </style>
 </head>
-
 <body>
-<main class="container">
 
 <header>
-  <div class="eyebrow">Une aventure de Bookland</div>
-  <div class="ornament">✧ ❄ ✧</div>
-  <h1>Le Secret Santa <span>de Bookland</span></h1>
-  <p class="subtitle">
-    Dix jours. Dix énigmes. Un mystère à résoudre.
-  </p>
-  <div class="ornament">❄ ✦ ❄</div>
+  <div class="star">✦ ❄ ✦</div>
+  <h1>Le Secret Santa de Bookland</h1>
+  <p class="subtitle">Une disparition. Dix jours. Une vérité à découvrir.</p>
+  <p>Présenté par <strong style="color:var(--gold)">Sir Santa</strong></p>
 </header>
 
-<section class="intro">
-  <p>
-    Bienvenue dans le calendrier secret de Bookland.
-  </p>
-  <p>
-    Chaque journée vous réserve une nouvelle énigme.
-    Retrouvez votre code d'équipe et découvrez ce qui
-    se cache derrière chaque porte.
-  </p>
-  <p>
-    <strong>Le temps est précieux : chaque énigme est accessible
-    pendant 24 heures seulement.</strong>
-  </p>
-</section>
-
-<section class="timer-box">
-  <div class="timer-label" id="timerLabel">Horloge du jeu</div>
-  <div id="countdown">-- : -- : --</div>
-  <div id="timerDescription">Synchronisation avec le serveur...</div>
-</section>
-
-<h2 class="section-title">Le calendrier des énigmes</h2>
-<p class="section-description">
-  Chaque porte s'ouvrira au moment prévu.
-</p>
-
-<section class="calendar" id="calendar"></section>
-
-<section class="access-panel">
-  <h2>Votre accès secret</h2>
-  <p>
-    Entrez le code attribué à votre groupe pour découvrir
-    l'énigme actuellement disponible.
-  </p>
-
-  <form id="codeForm">
-    <input
-      id="codeInput"
-      type="text"
-      maxlength="4"
-      minlength="4"
-      placeholder="VOTRE CODE"
-      autocomplete="off"
-      autocapitalize="characters"
-      required
-    >
-    <button id="submitButton" type="submit">
-      Déverrouiller l'énigme
-    </button>
-  </form>
-
-  <div class="message" id="message" role="status"></div>
-
-  <section class="result" id="result">
-    <h3 id="resultTitle"></h3>
-    <p class="riddle" id="riddleText"></p>
+<main>
+  <section class="panel">
+    <h2>Le calendrier mystérieux</h2>
+    <p class="small">Chaque journée s'ouvre pendant une durée limitée.</p>
+    <div id="calendar" class="day-grid">
+      Chargement du calendrier…
+    </div>
+    <div id="clockStatus" class="status">Connexion au calendrier…</div>
   </section>
-</section>
 
-<footer>
-  <div class="ornament">✧ ❄ ✧</div>
-  Un jeu imaginé pour la communauté Bookland.<br>
-  Sous la garde de <strong>Sir Santa</strong>.<br>
-  Que le mystère commence...
-</footer>
+  <section class="panel">
+    <h2>Accéder à votre lettre</h2>
+    <p>Entrez le code communiqué à votre groupe.</p>
+    <input id="groupCode" maxlength="4" placeholder="Votre code d'accès" autocomplete="off">
+    <button id="openButton">Ouvrir ma lettre</button>
+    <div id="letterStatus" class="status hidden" role="status"></div>
 
+    <div id="letterArea" class="hidden">
+      <hr>
+      <p id="groupInfo" style="color:var(--gold)"></p>
+      <h2>Votre lettre</h2>
+      <div id="riddleText" style="white-space:pre-wrap;line-height:1.8"></div>
+      <hr>
+      <h2>Soumettre votre réponse</h2>
+      <p class="small">Attention : une seule réponse est autorisée par groupe et par journée.</p>
+      <textarea id="answer" maxlength="1000" placeholder="Écrivez votre réponse ici…"></textarea>
+      <button id="submitButton">Soumettre ma réponse</button>
+      <div id="submitStatus" class="status hidden" role="status"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Accès de Sir Santa</h2>
+    <p class="small">Espace strictement réservé à l'organisatrice.</p>
+    <button class="secondary" id="adminToggle">Ouvrir l'espace privé</button>
+
+    <div id="adminLogin" class="hidden">
+      <input id="adminPassword" type="password" placeholder="Mot de passe administrateur" autocomplete="current-password">
+      <button id="adminLoginButton">Accéder au tableau de bord</button>
+      <div id="adminStatus" class="status hidden" role="status"></div>
+    </div>
+
+    <div id="adminDashboard" class="hidden">
+      <hr>
+      <h2>Tableau de contrôle</h2>
+      <button class="secondary" id="refreshButton">Actualiser les réponses</button>
+      <button class="danger" id="logoutButton">Fermer la session</button>
+      <div id="adminResults"></div>
+    </div>
+  </section>
 </main>
 
+<footer>
+  Le Secret Santa de Bookland · Sir Santa
+  <br>Que la vérité retrouve son chemin.
+</footer>
+
 <script>
-const API =
-  "https://bookland-secret-santa.j2sd5wvg2c.workers.dev/";
+const API = "https://bookland-secret-santa.j2sd5wvg2c.workers.dev/";
 
-const calendar = document.getElementById("calendar");
-const countdown = document.getElementById("countdown");
-const timerLabel = document.getElementById("timerLabel");
-const timerDescription = document.getElementById("timerDescription");
-const message = document.getElementById("message");
-const result = document.getElementById("result");
-const resultTitle = document.getElementById("resultTitle");
-const riddleText = document.getElementById("riddleText");
-const codeInput = document.getElementById("codeInput");
-const submitButton = document.getElementById("submitButton");
+const $ = id => document.getElementById(id);
 
-let days = [];
-let serverOffset = 0;
-let serverReady = false;
+let currentCode = "";
+let currentDay = null;
+let currentGroup = null;
+let adminPassword = "";
+let alreadySubmitted = false;
 
-function serverNow() {
-  return Date.now() + serverOffset;
-}
-
-function formatDate(dateString) {
-  if (!dateString) return "Horaire à venir";
-
-  return new Date(dateString).toLocaleString("fr-FR", {
-    timeZone: "America/Port-au-Prince",
-    day: "numeric",
-    month: "long",
-    hour: "2-digit",
-    minute: "2-digit"
+async function apiGet() {
+  const response = await fetch(API + "?action=status", {
+    cache:"no-store"
   });
+  if (!response.ok) throw new Error("Calendrier indisponible.");
+  return response.json();
 }
 
-function renderCalendar() {
-  calendar.innerHTML = "";
+async function apiPost(data, admin = false) {
+  const headers = {"Content-Type":"application/json"};
+  if (admin) headers["X-Admin-Password"] = adminPassword;
 
-  for (let i = 1; i <= 10; i++) {
-    const day = days.find(item => Number(item.day) === i);
-    const status = day ? day.status : "locked";
+  const response = await fetch(API, {
+    method:"POST",
+    headers,
+    body:JSON.stringify(data)
+  });
 
-    const card = document.createElement("article");
-    card.className = "day " + status;
-
-    const number = document.createElement("div");
-    number.className = "day-number";
-    number.textContent = "JOUR " + String(i).padStart(2, "0");
-
-    const icon = document.createElement("span");
-    icon.className = "day-icon";
-    icon.textContent =
-      status === "open" ? "✉️" :
-      status === "closed" ? "🔒" : "🎁";
-
-    const label = document.createElement("div");
-    label.className = "day-status";
-    label.textContent =
-      status === "open" ? "Énigme disponible" :
-      status === "closed" ? "Porte refermée" :
-      "En attente d'ouverture";
-
-    card.append(number, icon, label);
-
-    if (day && status === "locked" && day.opensAt) {
-      const date = document.createElement("div");
-      date.className = "day-status";
-      date.style.marginTop = "8px";
-      date.textContent = formatDate(day.opensAt);
-      card.appendChild(date);
-    }
-
-    calendar.appendChild(card);
-  }
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(result.error || "Une erreur est survenue.");
+  return result;
 }
 
-async function loadStatus() {
+function showMessage(id, message, good = false) {
+  const element = $(id);
+  element.textContent = message;
+  element.classList.remove("hidden","good","bad");
+  element.classList.add(good ? "good" : "bad");
+}
+
+async function loadCalendar() {
   try {
-    const response = await fetch(API + "?action=status", {
-      cache: "no-store"
+    const data = await apiGet();
+    const calendar = $("calendar");
+    calendar.replaceChildren();
+
+    data.days.forEach(day => {
+      const box = document.createElement("div");
+      box.className = "day " + day.status;
+
+      const number = document.createElement("strong");
+      number.textContent = String(day.day).padStart(2,"0");
+
+      const label = document.createElement("small");
+      label.textContent =
+        day.status === "open" ? "OUVERT" :
+        day.status === "closed" ? "TERMINÉ" : "VERROUILLÉ";
+
+      box.append(number,label);
+      calendar.append(box);
     });
 
-    if (!response.ok) throw new Error("Erreur du serveur");
-
-    const data = await response.json();
-
-    if (!data.success || !Array.isArray(data.days)) {
-      throw new Error("Réponse du calendrier invalide");
-    }
-
-    serverOffset =
-      new Date(data.serverTime).getTime() - Date.now();
-
-    days = data.days;
-    serverReady = true;
-
-    renderCalendar();
-    updateCountdown();
-
+    $("clockStatus").textContent =
+      "Calendrier synchronisé avec l'heure du serveur.";
   } catch (error) {
-    serverReady = false;
-    timerLabel.textContent = "Connexion indisponible";
-    countdown.textContent = "-- : -- : --";
-    timerDescription.textContent =
-      "Impossible de synchroniser le calendrier. Réessayez dans un instant.";
+    $("clockStatus").textContent = error.message;
   }
 }
 
-function updateCountdown() {
-  if (!serverReady) return;
+$("openButton").addEventListener("click", async () => {
+  currentCode = $("groupCode").value.trim().toUpperCase();
 
-  const now = serverNow();
-
-  const openDay = days.find(day =>
-    day.status === "open" &&
-    Date.parse(day.closesAt) > now
-  );
-
-  if (openDay) {
-    timerLabel.textContent = "Fermeture de l'énigme actuelle";
-
-    const remaining = Date.parse(openDay.closesAt) - now;
-
-    if (remaining <= 0) {
-      loadStatus();
-      return;
-    }
-
-    displayTime(remaining);
-    timerDescription.textContent =
-      "Jour " + openDay.day + " — fermeture prévue le " +
-      formatDate(openDay.closesAt);
-
+  if (!currentCode) {
+    showMessage("letterStatus","Entrez votre code.");
     return;
   }
 
-  const nextDay = days
-    .filter(day =>
-      day.status === "locked" &&
-      day.opensAt &&
-      Date.parse(day.opensAt) > now
-    )
-    .sort((a, b) =>
-      Date.parse(a.opensAt) - Date.parse(b.opensAt)
-    )[0];
-
-  if (nextDay) {
-    timerLabel.textContent = "Prochaine ouverture";
-    displayTime(Date.parse(nextDay.opensAt) - now);
-    timerDescription.textContent =
-      "Jour " + nextDay.day + " — ouverture prévue le " +
-      formatDate(nextDay.opensAt);
-    return;
-  }
-
-  timerLabel.textContent = "Calendrier";
-  countdown.textContent = "✧";
-  timerDescription.textContent =
-    "Aucune nouvelle ouverture n'est programmée pour le moment.";
-}
-
-function displayTime(milliseconds) {
-  const total = Math.max(0, Math.floor(milliseconds / 1000));
-
-  const hours = Math.floor(total / 3600);
-  const minutes = Math.floor((total % 3600) / 60);
-  const seconds = total % 60;
-
-  countdown.textContent =
-    String(hours).padStart(2, "0") + " : " +
-    String(minutes).padStart(2, "0") + " : " +
-    String(seconds).padStart(2, "0");
-}
-
-document.getElementById("codeForm").addEventListener("submit", async event => {
-  event.preventDefault();
-
-  const code = codeInput.value.trim().toUpperCase();
-
-  if (!serverReady) {
-    message.textContent = "Le calendrier n'est pas encore synchronisé.";
-    return;
-  }
-
-  if (!/^[A-Z0-9]{4}$/.test(code)) {
-    message.textContent = "Veuillez entrer un code de quatre caractères.";
-    return;
-  }
-
-  submitButton.disabled = true;
-  submitButton.textContent = "Vérification...";
-  message.textContent = "";
-  result.style.display = "none";
+  $("openButton").disabled = true;
+  $("letterArea").classList.add("hidden");
 
   try {
-    const response = await fetch(API, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ code })
+    const result = await apiPost({
+      action:"open",
+      code:currentCode
     });
 
-    const data = await response.json();
+    currentDay = result.day;
+    currentGroup = result.group;
+    alreadySubmitted = result.submitted;
 
-    if (!response.ok || !data.success) {
-      message.textContent = data.error || "Accès refusé.";
-      await loadStatus();
-      return;
+    $("groupInfo").textContent =
+      result.groupName + " · Journée " + result.day;
+
+    $("riddleText").textContent = result.riddle;
+
+    $("answer").value = "";
+    $("answer").disabled = alreadySubmitted;
+    $("submitButton").disabled = alreadySubmitted;
+    $("submitButton").textContent = alreadySubmitted
+      ? "Réponse déjà envoyée"
+      : "Soumettre ma réponse";
+
+    if (alreadySubmitted) {
+      showMessage("submitStatus",
+        "Une réponse a déjà été enregistrée pour cette journée.");
+    } else {
+      $("submitStatus").classList.add("hidden");
     }
 
-    resultTitle.textContent =
-      "Jour " + data.day + " — " + data.groupName;
-
-    riddleText.textContent = data.riddle;
-    result.style.display = "block";
-    message.textContent = "Code validé. Bonne recherche !";
-
-    result.scrollIntoView({
-      behavior: "smooth",
-      block: "center"
-    });
+    $("letterArea").classList.remove("hidden");
+    showMessage("letterStatus","Lettre ouverte avec succès.",true);
 
   } catch (error) {
-    message.textContent =
-      "Connexion impossible. Vérifiez votre réseau et réessayez.";
+    showMessage("letterStatus",error.message);
   } finally {
-    submitButton.disabled = false;
-    submitButton.textContent = "Déverrouiller l'énigme";
+    $("openButton").disabled = false;
   }
 });
 
-loadStatus();
+$("submitButton").addEventListener("click", async () => {
+  if (!currentCode || alreadySubmitted) return;
 
-setInterval(updateCountdown, 1000);
-setInterval(loadStatus, 30000);
+  const answer = $("answer").value.trim();
+
+  if (!answer) {
+    showMessage("submitStatus","Écrivez votre réponse avant de l'envoyer.");
+    return;
+  }
+
+  const confirmed = confirm(
+    "Confirmez-vous l'envoi de cette réponse ? Vous ne pourrez pas la modifier."
+  );
+
+  if (!confirmed) return;
+
+  $("submitButton").disabled = true;
+
+  try {
+    await apiPost({
+      action:"submit",
+      code:currentCode,
+      answer
+    });
+
+    alreadySubmitted = true;
+    $("answer").disabled = true;
+    $("submitButton").textContent = "Réponse envoyée";
+
+    showMessage("submitStatus",
+      "Votre réponse a été transmise à Sir Santa. Bonne enquête !",
+      true
+    );
+  } catch (error) {
+    showMessage("submitStatus",error.message);
+    $("submitButton").disabled = false;
+  }
+});
+
+$("adminToggle").addEventListener("click", () => {
+  $("adminLogin").classList.toggle("hidden");
+});
+
+$("adminLoginButton").addEventListener("click", async () => {
+  const password = $("adminPassword").value;
+
+  if (!password) {
+    showMessage("adminStatus","Entrez votre mot de passe.");
+    return;
+  }
+
+  adminPassword = password;
+  $("adminLoginButton").disabled = true;
+
+  try {
+    await loadAdmin();
+    $("adminLogin").classList.add("hidden");
+    $("adminDashboard").classList.remove("hidden");
+    $("adminPassword").value = "";
+    showMessage("adminStatus","Connexion réussie.",true);
+  } catch (error) {
+    adminPassword = "";
+    showMessage("adminStatus",error.message);
+  } finally {
+    $("adminLoginButton").disabled = false;
+  }
+});
+
+function makeButton(label, action, style, handler) {
+  const button = document.createElement("button");
+  button.textContent = label;
+  button.className = style || "secondary";
+  button.addEventListener("click", handler);
+  return button;
+}
+
+async function loadAdmin() {
+  const result = await apiPost({action:"admin_list"},true);
+  const container = $("adminResults");
+  container.replaceChildren();
+
+  const title = document.createElement("h3");
+  title.textContent = "Réponses reçues";
+  container.append(title);
+
+  if (!result.submissions.length) {
+    const empty = document.createElement("p");
+    empty.textContent = "Aucune réponse reçue pour le moment.";
+    container.append(empty);
+  }
+
+  result.submissions.forEach(record => {
+    const card = document.createElement("div");
+    card.className = "entry";
+
+    const heading = document.createElement("h3");
+    heading.textContent =
+      record.groupName + " · Jour " + record.day;
+
+    const answer = document.createElement("p");
+    answer.textContent = "Réponse : " + record.answer;
+
+    const status = document.createElement("p");
+    status.textContent =
+      "Statut : " +
+      (record.status === "pending" ? "En attente" :
+       record.status === "approved" ? "Validée" : "Refusée");
+
+    const date = document.createElement("p");
+    date.className = "small";
+    date.textContent = "Reçue : " +
+      new Date(record.createdAt).toLocaleString("fr-FR");
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    if (record.status !== "approved") {
+      actions.append(makeButton("Valider","", "secondary", async () => {
+        await decide(record,"approved");
+      }));
+    }
+
+    if (record.status !== "rejected") {
+      actions.append(makeButton("Refuser","", "danger", async () => {
+        await decide(record,"rejected");
+      }));
+    }
+
+    card.append(heading,answer,status,date,actions);
+    container.append(card);
+  });
+
+  const eliminationTitle = document.createElement("h3");
+  eliminationTitle.textContent = "Gestion des groupes";
+  container.append(eliminationTitle);
+
+  Object.entries(result.groups).forEach(([number,name]) => {
+    const group = Number(number);
+    const card = document.createElement("div");
+    card.className = "entry";
+
+    const heading = document.createElement("strong");
+    heading.textContent = name;
+
+    const isOut = result.eliminated.includes(group);
+    const label = document.createElement("p");
+    label.textContent = isOut ? "Groupe éliminé" : "Groupe actif";
+
+    card.append(heading,label);
+
+    if (!isOut) {
+      card.append(makeButton(
+        "Éliminer le groupe",
+        "",
+        "danger",
+        async () => {
+          const confirmed = confirm(
+            "ATTENTION : éliminer " + name +
+            " ? Ce groupe perdra définitivement l'accès aux journées restantes."
+          );
+
+          if (!confirmed) return;
+
+          const secondConfirm = confirm(
+            "Confirmez-vous définitivement cette élimination ?"
+          );
+
+          if (!secondConfirm) return;
+
+          try {
+            await apiPost({
+              action:"admin_eliminate",
+              group,
+              reason:"Décision de Sir Santa"
+            },true);
+
+            alert("Groupe éliminé.");
+            await loadAdmin();
+          } catch(error) {
+            alert(error.message);
+          }
+        }
+      ));
+    }
+
+    container.append(card);
+  });
+}
+
+async function decide(record, decision) {
+  const label = decision === "approved" ? "valider" : "refuser";
+  if (!confirm("Confirmer : " + label + " cette réponse ?")) return;
+
+  try {
+    await apiPost({
+      action:"admin_decide",
+      day:record.day,
+      group:record.group,
+      decision
+    },true);
+
+    await loadAdmin();
+  } catch(error) {
+    alert(error.message);
+  }
+}
+
+$("refreshButton").addEventListener("click", async () => {
+  try {
+    await loadAdmin();
+  } catch(error) {
+    alert(error.message);
+  }
+});
+
+$("logoutButton").addEventListener("click", () => {
+  adminPassword = "";
+  $("adminDashboard").classList.add("hidden");
+  $("adminLogin").classList.remove("hidden");
+  $("adminPassword").value = "";
+});
+
+loadCalendar();
+setInterval(loadCalendar,30000);
 </script>
-
 </body>
 </html>
